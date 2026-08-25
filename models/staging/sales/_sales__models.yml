@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: stg_sales__sales_orders
+    description: >
+      Customer sales order headers including order dates,
+      promised dates, payment terms and order status.
+
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_master__customers')
+                field: customer_id
+
+      - name: order_date
+        data_tests:
+          - not_null
+
+      - name: promised_date
+        data_tests:
+          - not_null
+
+      - name: payment_terms_days
+        data_tests:
+          - not_null
+
+      - name: order_status
+        data_tests:
+          - not_null
+
+  - name: stg_sales__sales_invoices
+    description: >
+      Sales invoices linked to dispatches, including basic amount,
+      freight recovery, tax, due date, payment status and credit notes.
+
+    columns:
+      - name: invoice_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: dispatch_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_sales__dispatches')
+                field: dispatch_id
+
+      - name: invoice_date
+        data_tests:
+          - not_null
+
+      - name: basic_amount_inr
+        data_tests:
+          - not_null
+
+      - name: total_invoice_inr
+        data_tests:
+          - not_null
+
+      - name: due_date
+        data_tests:
+          - not_null
+
+      - name: payment_status
+        data_tests:
+          - not_null
+
+      - name: credit_note_amount_inr
+        data_tests:
+          - not_null

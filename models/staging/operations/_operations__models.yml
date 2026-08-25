@@ -1,0 +1,401 @@
+version: 2
+
+models:
+  - name: stg_operations__raw_material_receipts
+    description: >
+      Cleaned raw material receipt records for biomass feedstock procurement.
+
+    columns:
+      - name: receipt_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: plant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_master__plants')
+                field: plant_id
+
+      - name: supplier_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_master__suppliers')
+                field: supplier_id
+
+      - name: material_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_master__raw_materials')
+                field: material_id
+
+      - name: receipt_date
+        data_tests:
+          - not_null
+
+      - name: net_weight_t
+        data_tests:
+          - not_null
+
+      - name: accepted_weight_t
+        data_tests:
+          - not_null
+
+      - name: purchase_rate_inr_per_t
+        data_tests:
+          - not_null
+
+      - name: invoice_amount_inr
+        data_tests:
+          - not_null
+
+      - name: qc_status
+        data_tests:
+          - not_null
+
+      - name: receipt_status
+        data_tests:
+          - not_null
+
+  - name: stg_operations__production_batches
+    description: >
+      Production batch records containing machine, shift, product,
+      operating hours, material input and production output.
+
+    columns:
+      - name: batch_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: plant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_master__plants')
+                field: plant_id
+
+      - name: machine_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_master__machines')
+                field: machine_id
+
+      - name: shift_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_master__shifts')
+                field: shift_id
+
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_master__products')
+                field: product_id
+
+      - name: production_date
+        data_tests:
+          - not_null
+
+      - name: raw_material_input_t
+        data_tests:
+          - not_null
+
+      - name: good_output_t
+        data_tests:
+          - not_null
+
+      - name: batch_status
+        data_tests:
+          - not_null
+
+  - name: stg_operations__batch_material_consumption
+    description: >
+      Raw material quantities and blend information consumed by each
+      production batch.
+
+    columns:
+      - name: batch_material_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: batch_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_operations__production_batches')
+                field: batch_id
+
+      - name: material_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_master__raw_materials')
+                field: material_id
+
+      - name: quantity_consumed_t
+        data_tests:
+          - not_null
+
+      - name: moisture_pct_at_feed
+        data_tests:
+          - not_null
+
+      - name: blend_percentage
+        data_tests:
+          - not_null
+
+  - name: stg_operations__quality_checks
+    description: >
+      Quality inspection results captured for each briquette production batch.
+
+    columns:
+      - name: quality_check_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: batch_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_operations__production_batches')
+                field: batch_id
+
+      - name: check_ts
+        data_tests:
+          - not_null
+
+      - name: moisture_pct
+        data_tests:
+          - not_null
+
+      - name: ash_pct
+        data_tests:
+          - not_null
+
+      - name: calorific_value_kcal_kg
+        data_tests:
+          - not_null
+
+      - name: bulk_density_kg_m3
+        data_tests:
+          - not_null
+
+      - name: diameter_mm
+        data_tests:
+          - not_null
+
+      - name: overall_result
+        data_tests:
+          - not_null
+
+  - name: stg_operations__machine_downtime
+    description: >
+      Machine downtime events including planned/unplanned stoppages,
+      production loss and maintenance cost.
+
+    columns:
+      - name: downtime_event_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: machine_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_master__machines')
+                field: machine_id
+
+      - name: plant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_master__plants')
+                field: plant_id
+
+      - name: reason_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_reference__downtime_reason_codes')
+                field: reason_code
+
+      - name: event_start_ts
+        data_tests:
+          - not_null
+
+      - name: event_end_ts
+        data_tests:
+          - not_null
+
+      - name: downtime_minutes
+        data_tests:
+          - not_null
+
+  - name: stg_operations__energy_consumption
+    description: >
+      Monthly plant-level energy consumption including electricity
+      and fuel usage, cost and source reference.
+
+    columns:
+      - name: energy_record_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: plant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_master__plants')
+                field: plant_id
+
+      - name: reporting_month
+        data_tests:
+          - not_null
+
+      - name: energy_type
+        data_tests:
+          - not_null
+
+      - name: quantity
+        data_tests:
+          - not_null
+
+      - name: unit
+        data_tests:
+          - not_null
+
+      - name: cost_inr
+        data_tests:
+          - not_null
+
+  - name: stg_operations__inventory_movements
+    description: >
+      Inventory ledger for raw materials and finished goods by plant.
+
+    columns:
+      - name: movement_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: plant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_master__plants')
+                field: plant_id
+
+      - name: movement_date
+        data_tests:
+          - not_null
+
+      - name: item_type
+        data_tests:
+          - not_null
+
+      - name: item_id
+        data_tests:
+          - not_null
+
+      - name: movement_type
+        data_tests:
+          - not_null
+
+      - name: quantity_change_t
+        data_tests:
+          - not_null
+
+  - name: stg_operations__opening_inventory
+    description: >
+      Opening inventory snapshot for raw materials and finished goods
+      at the start of the analytical period.
+
+    columns:
+      - name: inventory_snapshot_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: plant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_master__plants')
+                field: plant_id
+
+      - name: item_type
+        data_tests:
+          - not_null
+
+      - name: item_id
+        data_tests:
+          - not_null
+
+      - name: snapshot_date
+        data_tests:
+          - not_null
+
+      - name: quantity_t
+        data_tests:
+          - not_null
+
+  - name: stg_operations__monthly_targets
+    description: >
+      Monthly plant-level production, sales and yield targets.
+
+    columns:
+      - name: target_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: plant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_master__plants')
+                field: plant_id
+
+      - name: reporting_month
+        data_tests:
+          - not_null
+
+      - name: production_target_t
+        data_tests:
+          - not_null
+
+      - name: sales_target_t
+        data_tests:
+          - not_null
+
+      - name: yield_target_pct
+        data_tests:
+          - not_null

@@ -1,0 +1,633 @@
+version: 2
+
+models:
+
+  - name: mart_customer_sales
+    description: >
+      Customer-level sales performance summary
+      for Annur Biofuels.
+    columns:
+      - name: customer_id
+        description: Unique customer identifier.
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_name
+        description: Customer name.
+        tests:
+          - not_null
+
+      - name: total_dispatched_t
+        description: >
+          Total finished-goods quantity
+          dispatched to the customer.
+        tests:
+          - not_null
+
+      - name: net_revenue_inr
+        description: >
+          Net product revenue generated
+          from the customer.
+        tests:
+          - not_null
+
+      - name: avg_realized_price_inr_per_t
+        description: >
+          Weighted average realized selling
+          price per tonne.
+
+      - name: avg_payment_days
+        description: >
+          Average number of days taken
+          for payment.
+
+
+  - name: mart_monthly_sales_performance
+    description: >
+      Monthly plant-level sales performance
+      against defined sales targets.
+    columns:
+      - name: reporting_month
+        description: Reporting month.
+        tests:
+          - not_null
+
+      - name: plant_id
+        description: Manufacturing plant identifier.
+        tests:
+          - not_null
+
+      - name: plant_name
+        description: Manufacturing plant name.
+
+      - name: sales_target_t
+        description: Monthly sales target in tonnes.
+
+      - name: actual_sales_t
+        description: >
+          Actual quantity dispatched
+          during the month.
+        tests:
+          - not_null
+
+      - name: sales_variance_t
+        description: >
+          Difference between actual sales
+          and sales target.
+
+      - name: sales_achievement_pct
+        description: >
+          Percentage achievement against
+          the monthly sales target.
+
+      - name: net_product_revenue_inr
+        description: >
+          Net product revenue generated
+          during the month.
+        tests:
+          - not_null
+
+      - name: avg_realized_price_inr_per_t
+        description: >
+          Weighted average realized selling
+          price per tonne.
+
+      - name: active_customer_count
+        description: >
+          Number of customers receiving
+          dispatches during the month.
+
+
+  - name: mart_inventory_status
+    description: >
+      Monthly inventory balance for raw
+      materials and finished goods.
+    columns:
+      - name: reporting_month
+        description: Reporting month.
+        tests:
+          - not_null
+
+      - name: plant_id
+        description: Manufacturing plant identifier.
+        tests:
+          - not_null
+
+      - name: item_type
+        description: >
+          Inventory classification such as
+          RAW_MATERIAL or FINISHED_GOOD.
+        tests:
+          - not_null
+
+      - name: item_id
+        description: >
+          Raw-material or finished-goods
+          identifier.
+        tests:
+          - not_null
+
+      - name: item_name
+        description: Inventory item name.
+
+      - name: opening_balance_t
+        description: >
+          Opening inventory balance
+          in tonnes.
+
+      - name: stock_in_t
+        description: >
+          Total stock received or produced
+          during the month.
+
+      - name: stock_out_t
+        description: >
+          Total stock consumed or dispatched
+          during the month.
+
+      - name: closing_balance_t
+        description: >
+          Closing inventory balance
+          in tonnes.
+        tests:
+          - not_null
+
+
+  - name: mart_monthly_production_performance
+    description: >
+      Monthly plant-level production,
+      yield, downtime and energy performance.
+    columns:
+      - name: reporting_month
+        description: Reporting month.
+        tests:
+          - not_null
+
+      - name: plant_id
+        description: Manufacturing plant identifier.
+        tests:
+          - not_null
+
+      - name: plant_name
+        description: Manufacturing plant name.
+
+      - name: production_target_t
+        description: >
+          Monthly production target
+          in tonnes.
+
+      - name: actual_production_t
+        description: >
+          Actual good production output
+          in tonnes.
+        tests:
+          - not_null
+
+      - name: production_achievement_pct
+        description: >
+          Production target achievement
+          percentage.
+
+      - name: actual_yield_pct
+        description: >
+          Actual production yield percentage.
+
+      - name: reject_pct
+        description: >
+          Rejected output as a percentage
+          of gross production.
+
+      - name: total_downtime_hours
+        description: >
+          Total planned and unplanned
+          machine downtime hours.
+
+      - name: downtime_production_loss_t
+        description: >
+          Estimated production loss caused
+          by downtime.
+
+      - name: maintenance_cost_inr
+        description: >
+          Machine maintenance cost
+          during the month.
+
+      - name: energy_cost_inr_per_tonne
+        description: >
+          Energy cost per tonne of
+          finished production.
+
+      - name: emissions_kg_co2e_per_tonne
+        description: >
+          Energy-related greenhouse gas
+          emissions per tonne produced.
+
+
+  - name: mart_quality_performance
+    description: >
+      Monthly plant and product quality
+      performance summary.
+    columns:
+      - name: reporting_month
+        description: Reporting month.
+        tests:
+          - not_null
+
+      - name: plant_id
+        description: Manufacturing plant identifier.
+        tests:
+          - not_null
+
+      - name: product_id
+        description: Finished-goods product identifier.
+        tests:
+          - not_null
+
+      - name: product_name
+        description: Finished-goods product name.
+
+      - name: batch_count
+        description: >
+          Total number of production batches.
+        tests:
+          - not_null
+
+      - name: compliant_batch_count
+        description: >
+          Number of batches meeting all
+          formal product specifications.
+
+      - name: noncompliant_batch_count
+        description: >
+          Number of batches failing one
+          or more specifications.
+
+      - name: compliance_pct
+        description: >
+          Percentage of batches meeting
+          all specifications.
+
+      - name: recorded_pass_count
+        description: >
+          Number of operational QC
+          decisions recorded as PASS.
+
+      - name: recorded_conditional_count
+        description: >
+          Number of operational QC decisions
+          recorded as CONDITIONAL.
+
+      - name: recorded_fail_count
+        description: >
+          Number of operational QC
+          decisions recorded as FAIL.
+
+
+  - name: mart_machine_performance
+    description: >
+      Monthly machine-level production,
+      utilization and downtime performance.
+    columns:
+      - name: reporting_month
+        description: Reporting month.
+        tests:
+          - not_null
+
+      - name: plant_id
+        description: Manufacturing plant identifier.
+        tests:
+          - not_null
+
+      - name: machine_id
+        description: Unique machine identifier.
+        tests:
+          - not_null
+
+      - name: machine_name
+        description: Machine name.
+
+      - name: rated_capacity_tph
+        description: >
+          Rated machine production capacity
+          in tonnes per hour.
+
+      - name: operating_hours
+        description: >
+          Actual machine operating hours.
+
+      - name: total_downtime_hours
+        description: >
+          Total machine downtime hours.
+
+      - name: unplanned_downtime_hours
+        description: >
+          Unplanned machine downtime hours.
+
+      - name: good_output_t
+        description: >
+          Good finished-goods output
+          in tonnes.
+
+      - name: production_yield_pct
+        description: >
+          Machine production yield percentage.
+
+      - name: operating_utilization_pct
+        description: >
+          Operating hours as a percentage
+          of planned hours.
+
+      - name: reject_pct
+        description: >
+          Rejected output percentage.
+
+      - name: maintenance_cost_inr
+        description: >
+          Machine maintenance cost.
+
+
+  - name: mart_supplier_performance
+    description: >
+      Monthly supplier and material
+      procurement performance summary.
+    columns:
+      - name: reporting_month
+        description: Reporting month.
+        tests:
+          - not_null
+
+      - name: plant_id
+        description: Manufacturing plant identifier.
+        tests:
+          - not_null
+
+      - name: supplier_id
+        description: Supplier identifier.
+        tests:
+          - not_null
+
+      - name: supplier_name
+        description: Supplier name.
+
+      - name: material_id
+        description: Raw-material identifier.
+        tests:
+          - not_null
+
+      - name: material_name
+        description: Raw-material name.
+
+      - name: received_quantity_t
+        description: >
+          Total raw material received
+          in tonnes.
+
+      - name: accepted_quantity_t
+        description: >
+          Quantity accepted after quality
+          inspection.
+
+      - name: rejected_quantity_t
+        description: >
+          Quantity rejected after quality
+          inspection.
+
+      - name: rejection_pct
+        description: >
+          Rejected quantity as a percentage
+          of received quantity.
+
+      - name: avg_moisture_pct
+        description: >
+          Average incoming raw-material
+          moisture percentage.
+
+      - name: procurement_value_inr
+        description: >
+          Total procurement invoice value.
+
+
+  - name: mart_raw_material_procurement
+    description: >
+      Monthly plant and raw-material
+      procurement performance summary.
+    columns:
+      - name: reporting_month
+        description: Reporting month.
+        tests:
+          - not_null
+
+      - name: plant_id
+        description: Manufacturing plant identifier.
+        tests:
+          - not_null
+
+      - name: material_id
+        description: Raw-material identifier.
+        tests:
+          - not_null
+
+      - name: material_name
+        description: Raw-material name.
+
+      - name: supplier_count
+        description: >
+          Number of suppliers providing
+          the material.
+
+      - name: received_quantity_t
+        description: >
+          Total material received
+          in tonnes.
+
+      - name: accepted_quantity_t
+        description: >
+          Accepted raw-material quantity.
+
+      - name: rejection_pct
+        description: >
+          Rejected quantity percentage.
+
+      - name: procurement_value_inr
+        description: >
+          Total procurement value.
+
+      - name: procurement_cost_inr_per_accepted_t
+        description: >
+          Procurement cost per accepted
+          tonne of material.
+
+
+  - name: mart_product_sales
+    description: >
+      Monthly plant and product-level
+      sales performance summary.
+    columns:
+      - name: reporting_month
+        description: Reporting month.
+        tests:
+          - not_null
+
+      - name: plant_id
+        description: Manufacturing plant identifier.
+        tests:
+          - not_null
+
+      - name: product_id
+        description: Finished-goods product identifier.
+        tests:
+          - not_null
+
+      - name: product_name
+        description: Finished-goods product name.
+
+      - name: customer_count
+        description: >
+          Number of customers purchasing
+          the product.
+
+      - name: dispatched_quantity_t
+        description: >
+          Quantity dispatched in tonnes.
+
+      - name: net_product_revenue_inr
+        description: >
+          Net product revenue generated.
+
+      - name: avg_realized_price_inr_per_t
+        description: >
+          Weighted average realized selling
+          price per tonne.
+
+
+  - name: mart_receivables
+    description: >
+      Invoice-level receivables, payment
+      status and aging analysis.
+    columns:
+      - name: invoice_id
+        description: Unique invoice identifier.
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: Customer identifier.
+        tests:
+          - not_null
+
+      - name: invoice_date
+        description: Invoice issue date.
+
+      - name: due_date
+        description: Invoice payment due date.
+
+      - name: payment_status
+        description: >
+          Original invoice payment status.
+
+      - name: receivable_status
+        description: >
+          Derived status classified as PAID,
+          OUTSTANDING or OVERDUE.
+        tests:
+          - not_null
+
+      - name: outstanding_amount_inr
+        description: >
+          Amount remaining outstanding
+          on the invoice.
+
+      - name: overdue_amount_inr
+        description: >
+          Outstanding amount past
+          the due date.
+
+      - name: overdue_days
+        description: >
+          Number of days overdue.
+
+      - name: aging_bucket
+        description: >
+          Receivable aging classification.
+
+
+  - name: mart_executive_monthly_summary
+    description: >
+      Main monthly executive reporting mart
+      combining production, sales, inventory,
+      energy, downtime and receivables KPIs.
+    columns:
+      - name: reporting_month
+        description: Reporting month.
+        tests:
+          - not_null
+
+      - name: plant_id
+        description: Manufacturing plant identifier.
+        tests:
+          - not_null
+
+      - name: plant_name
+        description: Manufacturing plant name.
+
+      - name: actual_production_t
+        description: >
+          Actual finished-goods production
+          in tonnes.
+
+      - name: production_achievement_pct
+        description: >
+          Production target achievement
+          percentage.
+
+      - name: actual_sales_t
+        description: >
+          Actual finished-goods sales
+          in tonnes.
+
+      - name: sales_achievement_pct
+        description: >
+          Sales target achievement percentage.
+
+      - name: net_product_revenue_inr
+        description: >
+          Monthly net product revenue.
+
+      - name: actual_yield_pct
+        description: >
+          Monthly production yield percentage.
+
+      - name: reject_pct
+        description: >
+          Production rejection percentage.
+
+      - name: total_downtime_hours
+        description: >
+          Total machine downtime hours.
+
+      - name: total_energy_cost_inr
+        description: >
+          Total monthly energy cost.
+
+      - name: raw_material_closing_inventory_t
+        description: >
+          Month-end raw-material stock.
+
+      - name: finished_good_closing_inventory_t
+        description: >
+          Month-end finished-goods stock.
+
+      - name: outstanding_receivables_inr
+        description: >
+          Total outstanding receivables.
+
+      - name: overdue_receivables_inr
+        description: >
+          Total overdue receivables.
+
+      - name: sales_to_production_pct
+        description: >
+          Sales quantity as a percentage
+          of production quantity.

@@ -1,0 +1,37 @@
+sources:
+  - name: raw_sales
+    description: >
+      Raw commercial and sales transaction data
+      for Annur Biofuels.
+    database: ANNUR_BIOFUELS
+    schema: RAW_SALES
+
+    tables:
+      - name: sales_orders
+        identifier: SALES_ORDERS
+        description: >
+          Customer sales order header data including
+          order dates, promised dates, payment terms
+          and order status.
+
+      - name: sales_order_lines
+        identifier: SALES_ORDER_LINES
+        description: >
+          Product-level sales order details including
+          ordered quantity, pricing, discount and
+          freight terms.
+
+      - name: dispatches
+        identifier: DISPATCHES
+        description: >
+          Finished-goods dispatch transactions
+          including customer, product, plant,
+          quantity, freight and delivery details.
+
+      - name: sales_invoices
+        identifier: SALES_INVOICES
+        description: >
+          Invoice and payment information for
+          dispatched finished goods including tax,
+          freight recovery, due dates and payment
+          status.

@@ -1,0 +1,73 @@
+version: 2
+
+sources:
+  - name: raw_operations
+    description: >
+      Raw manufacturing, inventory, energy and
+      operational data for Annur Biofuels.
+    database: ANNUR_BIOFUELS
+    schema: RAW_OPERATIONS
+
+    tables:
+      - name: raw_material_receipts
+        identifier: RAW_MATERIAL_RECEIPTS
+        description: >
+          Raw-material receipts from suppliers
+          including weights, quality parameters,
+          purchase rate and acceptance status.
+
+      - name: production_batches
+        identifier: PRODUCTION_BATCHES
+        description: >
+          Production batch records by plant,
+          machine, shift and product with input,
+          output and operating-hour information.
+
+      - name: batch_material_consumption
+        identifier: BATCH_MATERIAL_CONSUMPTION
+        description: >
+          Raw-material consumption and blend
+          composition recorded for each
+          production batch.
+
+      - name: quality_checks
+        identifier: QUALITY_CHECKS
+        description: >
+          Batch-level quality measurements such as
+          moisture, ash, calorific value, density,
+          diameter and overall QC result.
+
+      - name: machine_downtime
+        identifier: MACHINE_DOWNTIME
+        description: >
+          Planned and unplanned machine downtime
+          events including duration, reason,
+          production loss and maintenance cost.
+
+      - name: energy_consumption
+        identifier: ENERGY_CONSUMPTION
+        description: >
+          Monthly plant energy consumption for
+          electricity and diesel including
+          quantity, cost and estimation status.
+
+      - name: inventory_movements
+        identifier: INVENTORY_MOVEMENTS
+        description: >
+          Stock movements for raw materials and
+          finished goods including receipts,
+          consumption, production and dispatch.
+
+      - name: opening_inventory
+        identifier: OPENING_INVENTORY
+        description: >
+          Initial stock position used as the
+          starting balance for inventory
+          calculations.
+
+      - name: monthly_targets
+        identifier: MONTHLY_TARGETS
+        description: >
+          Monthly production, sales and yield
+          targets defined for each manufacturing
+          plant.

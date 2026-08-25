@@ -1,0 +1,65 @@
+version: 2
+
+sources:
+  - name: raw_master
+    description: >
+      Core master data used across the
+      Annur Biofuels analytics project.
+    database: ANNUR_BIOFUELS
+    schema: RAW_MASTER
+
+    tables:
+      - name: company
+        identifier: COMPANY
+        description: >
+          Company-level master information
+          including legal name, headquarters,
+          reporting currency and reporting period.
+
+      - name: plants
+        identifier: PLANTS
+        description: >
+          Manufacturing plant master containing
+          plant identity, location and operational
+          reference information.
+
+      - name: machines
+        identifier: MACHINES
+        description: >
+          Machine master containing equipment,
+          machine type, plant assignment and
+          rated production capacity.
+
+      - name: shifts
+        identifier: SHIFTS
+        description: >
+          Production shift master used to classify
+          manufacturing activity by operating shift.
+
+      - name: products
+        identifier: PRODUCTS
+        description: >
+          Finished-goods product master containing
+          briquette product specifications and
+          product reference information.
+
+      - name: raw_materials
+        identifier: RAW_MATERIALS
+        description: >
+          Raw-material master containing material
+          names, categories and reference details
+          used in procurement and production.
+
+      - name: suppliers
+        identifier: SUPPLIERS
+        description: >
+          Supplier master containing supplier
+          identity, type, location and related
+          reference information.
+
+      - name: customers
+        identifier: CUSTOMERS
+        description: >
+          Customer master containing customer
+          identity, industry segment, location
+          and customer classification.

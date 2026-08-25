@@ -1,0 +1,39 @@
+version: 2
+
+sources:
+  - name: raw_reference
+    description: >
+      Reference and control data used for quality,
+      downtime, unit conversion and emissions
+      calculations.
+    database: ANNUR_BIOFUELS
+    schema: RAW_REFERENCE
+
+    tables:
+      - name: quality_specifications
+        identifier: QUALITY_SPECIFICATIONS
+        description: >
+          Product-level quality specification limits
+          for moisture, ash, calorific value,
+          density, diameter and other parameters.
+
+      - name: downtime_reason_codes
+        identifier: DOWNTIME_REASON_CODES
+        description: >
+          Standard reason codes used to classify
+          planned and unplanned machine
+          downtime events.
+
+      - name: unit_conversions
+        identifier: UNIT_CONVERSIONS
+        description: >
+          Reference conversion factors used to
+          standardize measurement units across
+          operational calculations.
+
+      - name: energy_emission_factors
+        identifier: ENERGY_EMISSION_FACTORS
+        description: >
+          Year-specific emission factors used to
+          calculate Scope 1 and Scope 2 emissions
+          from diesel and electricity consumption.
