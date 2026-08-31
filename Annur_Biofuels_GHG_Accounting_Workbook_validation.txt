@@ -1,0 +1,14 @@
+Annur Biofuels GHG Accounting Workbook - Validation Report
+Workbook: Annur_Biofuels_GHG_Accounting_Workbook.xlsx
+Sheets: 16
+Formula cells: 124174
+Literal Excel errors found: 0
+
+Independent annual validation snapshot:
+Year | Scope1 tCO2e | Scope2 tCO2e | Scope3 tCO2e | Total tCO2e | Production t | Intensity kgCO2e/t
+2018 | 51.949093 | 1634.744136 | 3067.162368 | 4753.855597 | 23495.078 | 202.334106
+2019 | 50.952053 | 1628.341923 | 3079.820410 | 4759.114385 | 23454.172 | 202.911209
+2020 | 46.100154 | 1356.846093 | 2663.896083 | 4066.842330 | 19606.278 | 207.425516
+2021 | 50.084644 | 1590.952437 | 3094.953349 | 4735.990431 | 23682.487 | 199.978593
+
+Checks completed: workbook opens with openpyxl; sheet count and formula count verified; no literal formula-error values detected; calculation mode is set to automatic/full calculation on open; annual validation values are embedded in the Validation Snapshot sheet.
