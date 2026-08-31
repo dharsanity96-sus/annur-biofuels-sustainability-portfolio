@@ -71,3 +71,17 @@ sources:
           Monthly production, sales and yield
           targets defined for each manufacturing
           plant.
+
+      - name: scope3_inbound_transport
+        identifier: SCOPE3_INBOUND_TRANSPORT
+        description: >
+          Scope 3 Category 4 inbound transportation
+          activity data for raw materials moved
+          from suppliers to Annur Biofuels plants.
+
+      - name: scope3_waste_generated
+        identifier: SCOPE3_WASTE_GENERATED
+        description: >
+          Scope 3 Category 5 waste generated
+          from plant operations including biomass
+          waste, packaging waste and used oil.

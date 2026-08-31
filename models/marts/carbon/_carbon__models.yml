@@ -1,0 +1,147 @@
+version: 2
+
+models:
+
+  - name: fct_scope1_emissions
+    description: >
+      Monthly plant-level Scope 1 emissions
+      from diesel combustion.
+    columns:
+      - name: reporting_month
+        tests:
+          - not_null
+
+      - name: plant_id
+        tests:
+          - not_null
+
+      - name: scope1_tco2e
+        tests:
+          - not_null
+
+
+  - name: fct_scope2_emissions
+    description: >
+      Monthly plant-level Scope 2 emissions
+      from purchased electricity.
+    columns:
+      - name: reporting_month
+        tests:
+          - not_null
+
+      - name: plant_id
+        tests:
+          - not_null
+
+      - name: scope2_tco2e
+        tests:
+          - not_null
+
+
+  - name: fct_scope3_emissions
+    description: >
+      Monthly plant-level Scope 3 emissions
+      covering purchased materials,
+      inbound transport, waste generated
+      and outbound transport.
+    columns:
+      - name: reporting_month
+        tests:
+          - not_null
+
+      - name: plant_id
+        tests:
+          - not_null
+
+      - name: scope3_tco2e
+        tests:
+          - not_null
+
+
+  - name: mart_carbon_emissions
+    description: >
+      Unified monthly carbon accounting mart
+      combining Scope 1, Scope 2 and Scope 3
+      emissions for Annur Biofuels.
+    columns:
+      - name: reporting_month
+        description: Reporting month.
+        tests:
+          - not_null
+
+      - name: plant_id
+        description: Manufacturing plant identifier.
+        tests:
+          - not_null
+
+      - name: plant_name
+        description: Manufacturing plant name.
+
+      - name: scope1_tco2e
+        description: >
+          Direct Scope 1 emissions from
+          diesel combustion.
+        tests:
+          - not_null
+
+      - name: scope2_tco2e
+        description: >
+          Indirect Scope 2 emissions from
+          purchased electricity.
+        tests:
+          - not_null
+
+      - name: scope3_cat1_tco2e
+        description: >
+          Scope 3 Category 1 emissions from
+          purchased raw materials.
+
+      - name: scope3_cat4_tco2e
+        description: >
+          Scope 3 Category 4 emissions from
+          inbound transportation.
+
+      - name: scope3_cat5_tco2e
+        description: >
+          Scope 3 Category 5 emissions from
+          waste generated in operations.
+
+      - name: scope3_cat9_tco2e
+        description: >
+          Scope 3 Category 9 emissions from
+          outbound transportation.
+
+      - name: scope3_tco2e
+        description: >
+          Total Scope 3 emissions.
+        tests:
+          - not_null
+
+      - name: total_tco2e
+        description: >
+          Total Scope 1, Scope 2 and
+          Scope 3 emissions.
+        tests:
+          - not_null
+
+      - name: actual_production_t
+        description: >
+          Monthly production used as the
+          emissions intensity denominator.
+
+      - name: emissions_kg_co2e_per_tonne
+        description: >
+          Total emissions intensity expressed
+          as kgCO2e per tonne produced.
+
+      - name: scope1_share_pct
+        description: >
+          Scope 1 share of total emissions.
+
+      - name: scope2_share_pct
+        description: >
+          Scope 2 share of total emissions.
+
+      - name: scope3_share_pct
+        description: >
+          Scope 3 share of total emissions.

@@ -37,3 +37,11 @@ sources:
           Year-specific emission factors used to
           calculate Scope 1 and Scope 2 emissions
           from diesel and electricity consumption.
+
+      - name: scope3_emission_factors
+        identifier: SCOPE3_EMISSION_FACTORS
+        description: >
+          Scope 3 emission factors for purchased
+          materials, inbound transport, waste
+          generated and outbound transport.
+
