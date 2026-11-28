@@ -1,0 +1,10 @@
+Annur Bio Fuels – ISO 14040/14044-Informed Screening LCA Model,,
+Project-supplied 2021 inventory + explicit synthetic gap-fill for a medium-sized biomass-briquette SME.,,
+Data class,Meaning,How to use
+PROJECT-SOURCE,Values copied or calculated from the supplied Annur GHG workbook. That source workbook itself labels its data as synthetic training data.,Green text / cells.
+SYNTHETIC GAP-FILL,Plausible assumptions created to complete the LCA where Annur-specific primary data were not supplied.,Blue input values; replace before external use.
+EXTERNAL METHOD,"Standards, methods or public reference factors.",Purple reference values/URLs.
+CALCULATED,Formula-derived result.,Black formula cells.
+Core functional unit,"1 tonne of weighted 70/90 mm binderless briquettes, 8.5% moisture, 15.82 GJ/t NCV, at plant gate.",Primary environmental result.
+Service functional unit,1 GJ useful industrial process heat; reference flow 81.1 kg briquettes at 78% boiler efficiency.,For fossil-fuel comparison.
+Intended use,"Internal decision support, academic work, data-gap identification and planning.","Not an EPD, certification, regulatory filing or verified public claim."
